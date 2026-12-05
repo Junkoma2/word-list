@@ -110,9 +110,9 @@ h1 {
 
 .word-form {
   display: grid;
-  grid-template-columns: minmax(150px, 1fr) minmax(220px, 1.4fr) minmax(180px, 1fr) auto;
+  grid-template-columns: minmax(150px, 1fr) minmax(160px, 1.2fr) minmax(240px, 1.3fr) auto;
   gap: 10px;
-  align-items: end;
+  align-items: start;
   margin-bottom: 14px;
 }
 
@@ -120,7 +120,12 @@ h1 {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  align-self: end;
+  /* ラベル(20px)+間隔(6px)の分だけ下げ、入力欄の上端とボタンの上端をそろえる */
+  margin-top: 26px;
+}
+
+.form-submit-row button {
+  min-height: 56px;
 }
 
 .word-form #cancel-edit-button {
@@ -135,6 +140,7 @@ h1 {
 
 .form-field label {
   font-size: 13px;
+  line-height: 20px;
   color: #64748b;
 }
 
@@ -151,10 +157,10 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   min-width: 0;
-  min-height: 52px;
+  min-height: 56px;
   align-items: center;
   gap: 6px;
-  padding: 6px;
+  padding: 5px;
   border: 1px solid #d6dae1;
   border-radius: 8px;
   background: #fff;
@@ -518,14 +524,12 @@ h1 {
 }
 
 @media (max-width: 720px) {
-  .app-header {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-
   .word-form {
     grid-template-columns: 1fr;
+  }
+
+  .form-submit-row {
+    margin-top: 0;
   }
 
   .form-submit-row button {
